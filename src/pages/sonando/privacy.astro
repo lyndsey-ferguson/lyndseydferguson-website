@@ -1,0 +1,73 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout
+  title="Privacy Policy — So&ntilde;ando"
+  description="So&ntilde;ando is a sleep tracking app. Your health data stays entirely on your device and is never shared. We collect only anonymous usage signals to improve the app."
+>
+  <Nav currentPath="/sonando/privacy" />
+
+  <main>
+    <section class="max-w-3xl mx-auto px-6 py-24">
+
+      <div class="flex items-center gap-3 mb-6">
+        <img src="/sonando-app-icon.png" alt="So&ntilde;ando app icon" class="w-10 h-10 rounded-[22%] shadow-sm" />
+        <p class="text-xs font-medium tracking-widest uppercase text-warm-900/35">Legal</p>
+      </div>
+      <h1 class="text-4xl font-light text-warm-900 mb-3">Privacy Policy</h1>
+      <p class="text-sm text-warm-900/40 mb-16">Last updated: August 2026</p>
+
+      <div class="space-y-12 text-warm-900/70 leading-relaxed">
+
+        <div>
+          <h2 class="text-lg font-medium text-warm-900 mb-3">Overview</h2>
+          <p>So&ntilde;ando is a sleep tracking app. Your health data stays entirely on your device and is never shared with us or any third party. We collect anonymous usage signals (described below) to understand how the app is used — no personal information is involved.</p>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-medium text-warm-900 mb-3">Data We Access</h2>
+          <p>So&ntilde;ando reads health data from Apple Health — including sleep analysis, heart rate, heart rate variability (HRV), blood oxygen, wrist temperature, respiratory rate, VO2 Max, time in daylight, environmental audio exposure, mindful sessions, steps, active energy burned, workout data, and date of birth (used only to provide age context in insights) — to generate personalized sleep insights. Your health data never leaves your device.</p>
+          <p class="mt-4">With your permission, So&ntilde;ando also writes data back to Apple Health when you manually log entries (steps, calories, mindful sessions, or exercise). Data written to Apple Health is managed by the Health app — deleting So&ntilde;ando or using "Delete All My Data" does not remove data previously written to Apple Health; you must remove it separately via the Health app.</p>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-medium text-warm-900 mb-3">Data Storage</h2>
+          <p>All data is stored locally on your device using Apple's built-in frameworks. We have no access to it. If you delete the app or use the "Delete All My Data" option in Settings, your data is permanently erased from your device.</p>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-medium text-warm-900 mb-3">Third-Party Services</h2>
+          <p>So&ntilde;ando uses Apple's App Store and StoreKit only to process the optional one-time Pro upgrade. No health data is involved in that transaction. So&ntilde;ando never receives or stores payment or financial information — all payment processing is handled entirely by Apple's StoreKit.</p>
+          <p class="mt-4">So&ntilde;ando uses <strong class="font-medium text-warm-900">TelemetryDeck</strong> to collect anonymous usage signals — for example, which features are used and how often. TelemetryDeck identifies devices using a one-way hash that cannot be reversed to identify any individual. No health data is ever included in these signals. TelemetryDeck stores data on servers in the EU. See <a href="https://telemetrydeck.com/privacy/" class="text-brand-600 underline underline-offset-2 hover:text-brand-700 transition-colors">telemetrydeck.com/privacy</a> for details.</p>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-medium text-warm-900 mb-3">Your Rights</h2>
+          <p>You can revoke Health access at any time in <strong class="font-medium text-warm-900">Settings → Privacy &amp; Security → Health → So&ntilde;ando</strong>. You can delete all app data in <strong class="font-medium text-warm-900">So&ntilde;ando → Settings → Delete All My Data</strong>.</p>
+          <p class="mt-4">If you are in the EU or California, you may contact <a href="mailto:hello@lyndseydferguson.com" class="text-brand-600 underline underline-offset-2 hover:text-brand-700 transition-colors">hello@lyndseydferguson.com</a> to request information about data held by TelemetryDeck on your behalf, or to request its deletion. TelemetryDeck's privacy page at <a href="https://telemetrydeck.com/privacy/" class="text-brand-600 underline underline-offset-2 hover:text-brand-700 transition-colors">telemetrydeck.com/privacy</a> provides details on their data retention policies.</p>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-medium text-warm-900 mb-3">Policy Changes</h2>
+          <p>If this privacy policy changes materially, the "Last updated" date at the top of this page will reflect the change. Significant changes may also be noted within the app.</p>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-medium text-warm-900 mb-3">Children</h2>
+          <p>This app is not directed at children under 13. HealthKit parental consent requirements apply for minors.</p>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-medium text-warm-900 mb-3">Contact</h2>
+          <p>Questions? <a href="mailto:hello@lyndseydferguson.com" class="text-brand-600 underline underline-offset-2 hover:text-brand-700 transition-colors">hello@lyndseydferguson.com</a></p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

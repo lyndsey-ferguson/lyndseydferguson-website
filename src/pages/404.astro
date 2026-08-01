@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Page not found">
+  <Nav currentPath="/404" />
+
+  <main>
+    <section class="max-w-3xl mx-auto px-6 py-24 text-center">
+      <h1 class="text-4xl font-light text-warm-900 mb-4">Page not found</h1>
+      <p class="text-warm-900/60 mb-10">The page you're looking for doesn't exist.</p>
+      <a href="/" class="text-brand-600 underline underline-offset-2 hover:text-brand-700 transition-colors">Go home</a>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script is:inline>
+    // "Soñando" isn't ASCII, so /soñando gets percent-encoded by browsers
+    // (and macOS/Linux filesystems disagree on NFC vs NFD for accented filenames).
+    // Rather than ship a literal unicode route, this catches the accented path here
+    // and redirects to the canonical ASCII /sonando.
+    (function () {
+      var path = window.location.pathname;
+      var decoded = path;
+      try { decoded = decodeURIComponent(path); } catch (e) {}
+      if (decoded.normalize) decoded = decoded.normalize('NFC');
+      var match = decoded.match(/^\/so(?:ñ|n)ando(\/.*)?$/i);
+      if (match) {
+        window.location.replace('/sonando' + (match[1] || '') + window.location.search + window.location.hash);
+      }
+    })();
+  </script>
+</Layout>

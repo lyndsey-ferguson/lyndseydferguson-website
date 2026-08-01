@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-brand-50: #f0faf7;
+  --color-brand-100: #d9f2ea;
+  --color-brand-200: #a8dfcc;
+  --color-brand-500: #3aaa85;
+  --color-brand-600: #2a8f6e;
+  --color-brand-700: #1e7057;
+  --color-warm-50: #fdfaf5;
+  --color-warm-100: #f7f0e0;
+  --color-warm-900: #1c1a16;
+  --color-sonando: #25224a;
+}

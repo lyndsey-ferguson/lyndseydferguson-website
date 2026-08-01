@@ -1,0 +1,23 @@
+---
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+---
+
+<header class="sticky top-0 z-50 bg-warm-50/90 backdrop-blur border-b border-warm-100">
+  <nav class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="/" class="text-lg font-semibold tracking-tight text-warm-900 hover:text-brand-600 transition-colors">
+      Lyndsey Ferguson
+    </a>
+    <div class="flex items-center gap-8 text-sm font-medium text-warm-900/60">
+      <a href="/" class:list={["hover:text-warm-900 transition-colors", currentPath === '/' && "text-warm-900"]}>
+        Home
+      </a>
+      <a href="/sonando" class:list={["hover:text-warm-900 transition-colors", currentPath.startsWith('/sonando') && "text-warm-900"]}>
+        So&ntilde;ando
+      </a>
+    </div>
+  </nav>
+</header>
