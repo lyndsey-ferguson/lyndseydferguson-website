@@ -16,21 +16,4 @@ import Footer from '../components/Footer.astro';
   </main>
 
   <Footer />
-
-  <script is:inline>
-    // "Soñando" isn't ASCII, so /soñando gets percent-encoded by browsers
-    // (and macOS/Linux filesystems disagree on NFC vs NFD for accented filenames).
-    // Rather than ship a literal unicode route, this catches the accented path here
-    // and redirects to the canonical ASCII /sonando.
-    (function () {
-      var path = window.location.pathname;
-      var decoded = path;
-      try { decoded = decodeURIComponent(path); } catch (e) {}
-      if (decoded.normalize) decoded = decoded.normalize('NFC');
-      var match = decoded.match(/^\/so(?:ñ|n)ando(\/.*)?$/i);
-      if (match) {
-        window.location.replace('/sonando' + (match[1] || '') + window.location.search + window.location.hash);
-      }
-    })();
-  </script>
 </Layout>

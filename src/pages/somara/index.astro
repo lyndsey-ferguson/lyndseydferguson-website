@@ -1,0 +1,199 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+
+const promises = [
+  { label: "No guessing", body: "Somara Sleep doesn't just log your sleep. It looks for patterns across alcohol, caffeine, exercise, stress, and more." },
+  { label: "Clear insights", body: "Not charts and data dumps — one or two things to pay attention to, explained in plain English." },
+  { label: "No subscription", body: "Works with any wearable you already own. The Pro upgrade is a one-time purchase — no recurring fees, ever." },
+];
+
+const steps = [
+  { step: "01", title: "Connect Apple Health", body: "Somara Sleep reads your sleep stages from Apple Health — deep, REM, core, and awake time." },
+  { step: "02", title: "Log your day", body: "Quick daily check-ins on caffeine, alcohol, exercise, stress, and screen time. Takes under a minute." },
+  { step: "03", title: "We find the patterns", body: "Somara looks across your history for correlations you'd never spot on your own." },
+  { step: "04", title: "You get insights", body: "Clear, actionable takeaways — not noise. What to try changing, and why it might help." },
+];
+
+const tracksItems = [
+  "Deep sleep duration",
+  "REM sleep duration",
+  "Sleep consistency",
+  "Caffeine timing",
+  "Alcohol intake",
+  "Exercise intensity",
+  "Screen time",
+  "Stress levels",
+  "Meal timing",
+  "Heart rate variability",
+];
+
+const showcaseCallouts = [
+  {
+    icon: "⭐",
+    title: "Your Best Sleep profile",
+    body: "Learns which conditions consistently produce your deepest, most restorative nights.",
+  },
+  {
+    icon: "📊",
+    title: "Strength-ranked insights",
+    body: "Every pattern is graded — Strong means it held up across weeks of your actual data.",
+  },
+  {
+    icon: "🌅",
+    title: "Automatic signals",
+    body: "Morning light, HRV, noise, exercise — analyzed without any extra logging on your part.",
+  },
+  {
+    icon: "💬",
+    title: "Two sentences, not a report",
+    body: "Each insight explains what happened and what it means. No jargon, no data dumps.",
+  },
+];
+---
+
+<Layout
+  title="Somara Sleep: Why You're Tired"
+  description="Somara Sleep connects your sleep data with your daily habits to show you why your deep sleep is suffering — and what to do about it."
+>
+  <Nav currentPath="/somara" />
+
+  <main>
+
+    <!-- Hero -->
+    <section class="bg-somara pt-24 pb-24">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="max-w-3xl">
+          <img src="/somara-app-icon.png" alt="Somara Sleep app icon" class="w-20 h-20 rounded-[22%] mb-8 ring-1 ring-white/20" />
+          <p class="text-white/50 text-sm font-medium tracking-widest uppercase mb-6">Sleep, understood</p>
+          <h1 class="text-5xl sm:text-6xl font-light leading-tight tracking-tight text-white mb-8">
+            Find out what's<br class="hidden sm:block" /> stealing your sleep.
+          </h1>
+          <p class="text-xl text-white/60 font-light leading-relaxed mb-10 max-w-xl">
+            Somara Sleep looks at your sleep data from Apple Health and your daily habits together — and tells you, in plain language, what's actually affecting your deep and REM sleep.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a
+              href="#"
+              class="inline-flex items-center justify-center gap-2 bg-white hover:bg-white/90 text-somara px-8 py-3.5 rounded-full text-sm font-medium transition-colors"
+            >
+              Download on the App Store
+            </a>
+            <a
+              href="#how-it-works"
+              class="inline-flex items-center justify-center gap-2 border border-white/25 hover:border-white/50 text-white/70 hover:text-white px-8 py-3.5 rounded-full text-sm font-medium transition-colors"
+            >
+              See how it works
+            </a>
+          </div>
+          <p class="text-xs text-white/30 mt-4">No subscription. Works with any wearable that syncs to Apple Health. Free to try.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Showcase: phone + callouts -->
+    <section class="bg-somara border-t border-white/10 pb-24">
+      <div class="max-w-5xl mx-auto px-6">
+        <p class="text-xs font-medium tracking-widest uppercase text-white/35 mb-12">What you'll discover</p>
+        <div class="flex flex-col lg:flex-row items-center gap-16">
+          <div class="flex-shrink-0">
+            <video
+              autoplay
+              loop
+              muted
+              playsinline
+              class="w-[300px] rounded-[52px] shadow-2xl shadow-black/50"
+              poster="/somara-discoveries-poster.jpg"
+            >
+              <source src="/somara-discoveries.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="flex flex-col gap-8">
+            {showcaseCallouts.map(({ icon, title, body }) => (
+              <div class="flex gap-4">
+                <span class="text-2xl flex-shrink-0 mt-0.5">{icon}</span>
+                <div>
+                  <h3 class="text-white font-medium mb-1">{title}</h3>
+                  <p class="text-white/55 text-sm leading-relaxed">{body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The promise -->
+    <section class="max-w-5xl mx-auto px-6 py-24">
+      <div class="grid sm:grid-cols-3 gap-12">
+        {promises.map(({ label, body }) => (
+          <div>
+            <h3 class="font-medium text-warm-900 mb-3">{label}</h3>
+            <p class="text-warm-900/50 text-sm leading-relaxed">{body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how-it-works" class="bg-white border-y border-warm-100 py-24">
+      <div class="max-w-5xl mx-auto px-6">
+        <p class="text-xs font-medium tracking-widest uppercase text-warm-900/35 mb-12">How it works</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {steps.map(({ step, title, body }) => (
+            <div>
+              <span class="text-4xl font-light text-brand-200 block mb-4">{step}</span>
+              <h3 class="font-medium text-warm-900 mb-2">{title}</h3>
+              <p class="text-sm text-warm-900/50 leading-relaxed">{body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- What Somara Sleep tracks -->
+    <section class="max-w-5xl mx-auto px-6 py-24">
+      <div class="flex flex-col lg:flex-row gap-16 items-start">
+        <div class="lg:w-1/2">
+          <p class="text-xs font-medium tracking-widest uppercase text-warm-900/35 mb-6">What Somara Sleep looks at</p>
+          <h2 class="text-3xl font-light text-warm-900 mb-6 leading-snug">
+            Your sleep is the result of dozens of small decisions.
+          </h2>
+          <p class="text-warm-900/55 leading-relaxed">
+            Somara Sleep doesn't tell you to sleep eight hours. It tells you that <em>your</em> deep sleep tends to drop by 40 minutes when you have coffee after 2pm — because that's what your data actually shows.
+          </p>
+        </div>
+        <div class="lg:w-1/2 grid grid-cols-2 gap-3">
+          {tracksItems.map((item) => (
+            <div class="flex items-center gap-2.5 text-sm text-warm-900/60">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-400 flex-shrink-0"></span>
+              {item}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="max-w-5xl mx-auto px-6 pb-24">
+      <div class="bg-brand-500 rounded-3xl p-12 sm:p-16 text-center">
+        <h2 class="text-3xl sm:text-4xl font-light text-white mb-4">
+          Better sleep is possible.
+        </h2>
+        <p class="text-white/70 text-lg mb-10 max-w-xl mx-auto">
+          Download Somara Sleep and find out what's actually affecting yours.
+        </p>
+        <a
+          href="#"
+          class="inline-flex items-center gap-2 bg-white text-brand-600 hover:bg-brand-50 px-8 py-3.5 rounded-full text-sm font-medium transition-colors"
+        >
+          Download on the App Store
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <Footer />
+</Layout>
