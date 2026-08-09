@@ -1,0 +1,75 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Nav from '../../../components/Nav.astro';
+import Footer from '../../../components/Footer.astro';
+---
+
+<Layout
+  title="Política de Privacidad — Somara Sleep"
+  description="Somara Sleep es una app de seguimiento del sueño. Tus datos de salud permanecen íntegramente en tu dispositivo y nunca se comparten. Solo recopilamos señales de uso anónimas para mejorar la app."
+  lang="es"
+  path="/somara/privacy"
+>
+  <Nav currentPath="/somara/privacy" lang="es" />
+
+  <main>
+    <section class="max-w-3xl mx-auto px-6 py-24">
+
+      <div class="flex items-center gap-3 mb-6">
+        <img src="/somara-app-icon.png" alt="Icono de la app Somara Sleep" class="w-10 h-10 rounded-[22%] shadow-sm" />
+        <p class="text-xs font-medium tracking-widest uppercase text-warm-900/35">Legal</p>
+      </div>
+      <h1 class="text-4xl font-light text-warm-900 mb-3">Política de Privacidad</h1>
+      <p class="text-sm text-warm-900/40 mb-16">Última actualización: agosto de 2026</p>
+
+      <div class="space-y-12 text-warm-900/70 leading-relaxed">
+
+        <div>
+          <h2 class="text-lg font-medium text-warm-900 mb-3">Resumen</h2>
+          <p>Somara Sleep es una app de seguimiento del sueño. Tus datos de salud permanecen íntegramente en tu dispositivo y nunca se comparten con nosotros ni con terceros. Recopilamos señales de uso anónimas (descritas más abajo) para entender cómo se usa la app; no se involucra ninguna información personal.</p>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-medium text-warm-900 mb-3">Datos a los que accedemos</h2>
+          <p>Somara Sleep lee datos de salud de Apple Health —incluyendo análisis del sueño, frecuencia cardíaca, variabilidad de la frecuencia cardíaca (VFC), oxígeno en sangre, temperatura de la muñeca, frecuencia respiratoria, VO2 máx, tiempo en luz diurna, exposición a audio ambiental, sesiones de mindfulness, pasos, energía activa quemada, datos de entrenamientos y fecha de nacimiento (usada solo para dar contexto de edad en la información)— para generar información personalizada sobre el sueño. Tus datos de salud nunca salen de tu dispositivo.</p>
+          <p class="mt-4">Con tu permiso, Somara Sleep también escribe datos de vuelta en Apple Health cuando registras entradas manualmente (pasos, calorías, sesiones de mindfulness o ejercicio). Los datos escritos en Apple Health son gestionados por la app Salud: eliminar Somara Sleep o usar "Eliminar todos mis datos" no elimina los datos previamente escritos en Apple Health; debes eliminarlos por separado desde la app Salud.</p>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-medium text-warm-900 mb-3">Almacenamiento de datos</h2>
+          <p>Todos los datos se almacenan localmente en tu dispositivo utilizando los frameworks nativos de Apple. No tenemos acceso a ellos. Si eliminas la app o usas la opción "Eliminar todos mis datos" en Configuración, tus datos se borran permanentemente de tu dispositivo.</p>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-medium text-warm-900 mb-3">Servicios de terceros</h2>
+          <p>Somara Sleep utiliza la App Store y StoreKit de Apple únicamente para procesar la actualización Pro opcional de compra única. Ningún dato de salud interviene en esa transacción. Somara Sleep nunca recibe ni almacena información de pago o financiera: todo el procesamiento de pagos lo gestiona por completo StoreKit de Apple.</p>
+          <p class="mt-4">Somara Sleep utiliza <strong class="font-medium text-warm-900">TelemetryDeck</strong> para recopilar señales de uso anónimas, por ejemplo, qué funciones se usan y con qué frecuencia. TelemetryDeck identifica los dispositivos mediante un hash unidireccional que no se puede revertir para identificar a ninguna persona. Ningún dato de salud se incluye jamás en estas señales. TelemetryDeck almacena los datos en servidores dentro de la UE. Consulta <a href="https://telemetrydeck.com/privacy/" class="text-brand-600 underline underline-offset-2 hover:text-brand-700 transition-colors">telemetrydeck.com/privacy</a> para más detalles.</p>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-medium text-warm-900 mb-3">Tus derechos</h2>
+          <p>Puedes revocar el acceso a Salud en cualquier momento en <strong class="font-medium text-warm-900">Configuración → Privacidad y seguridad → Salud → Somara Sleep</strong>. Puedes eliminar todos los datos de la app en <strong class="font-medium text-warm-900">Somara Sleep → Configuración → Eliminar todos mis datos</strong>.</p>
+          <p class="mt-4">Si te encuentras en la UE o California, puedes contactar a <a href="mailto:info@somara-sleep.com" class="text-brand-600 underline underline-offset-2 hover:text-brand-700 transition-colors">info@somara-sleep.com</a> para solicitar información sobre los datos que TelemetryDeck mantiene en tu nombre, o para solicitar su eliminación. La página de privacidad de TelemetryDeck en <a href="https://telemetrydeck.com/privacy/" class="text-brand-600 underline underline-offset-2 hover:text-brand-700 transition-colors">telemetrydeck.com/privacy</a> ofrece detalles sobre sus políticas de retención de datos.</p>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-medium text-warm-900 mb-3">Cambios en la política</h2>
+          <p>Si esta política de privacidad cambia de manera significativa, la fecha de "Última actualización" en la parte superior de esta página reflejará el cambio. Los cambios importantes también podrán indicarse dentro de la app.</p>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-medium text-warm-900 mb-3">Menores</h2>
+          <p>Esta app no está dirigida a menores de 13 años. Se aplican los requisitos de consentimiento parental de HealthKit para menores de edad.</p>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-medium text-warm-900 mb-3">Contacto</h2>
+          <p>¿Preguntas? <a href="mailto:info@somara-sleep.com" class="text-brand-600 underline underline-offset-2 hover:text-brand-700 transition-colors">info@somara-sleep.com</a></p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <Footer lang="es" />
+</Layout>

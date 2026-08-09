@@ -1,23 +1,41 @@
 ---
 import '../styles/global.css';
+import { getRelativeLocaleUrl } from 'astro:i18n';
 
 interface Props {
   title: string;
   description?: string;
+  lang?: 'en' | 'es';
+  path?: string;
+  noindex?: boolean;
 }
 
 const {
   title,
-  description = "Lyndsey Ferguson — Staff Software Engineer, and creator of the Somara Sleep app.",
+  description = Astro.props.lang === 'es'
+    ? 'Lyndsey Ferguson — Staff Software Engineer, y creador de la app Somara Sleep.'
+    : 'Lyndsey Ferguson — Staff Software Engineer, and creator of the Somara Sleep app.',
+  lang = 'en',
+  path = '/',
+  noindex = false,
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && (
+      <>
+        <link rel="canonical" href={new URL(getRelativeLocaleUrl(lang, path), Astro.site)} />
+        <link rel="alternate" hreflang="en" href={new URL(getRelativeLocaleUrl('en', path), Astro.site)} />
+        <link rel="alternate" hreflang="es" href={new URL(getRelativeLocaleUrl('es', path), Astro.site)} />
+        <link rel="alternate" hreflang="x-default" href={new URL(getRelativeLocaleUrl('en', path), Astro.site)} />
+      </>
+    )}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />

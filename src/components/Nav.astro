@@ -1,22 +1,39 @@
 ---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+
 interface Props {
   currentPath?: string;
+  lang?: 'en' | 'es';
 }
 
-const { currentPath = '/' } = Astro.props;
+const { currentPath = '/', lang = 'en' } = Astro.props;
+
+const labels = {
+  en: { home: 'Home', somara: 'Somara Sleep' },
+  es: { home: 'Inicio', somara: 'Somara Sleep' },
+};
+const t = labels[lang];
+const otherLang = lang === 'en' ? 'es' : 'en';
+
+const homeHref = getRelativeLocaleUrl(lang, '/');
+const somaraHref = getRelativeLocaleUrl(lang, '/somara');
+const switchHref = getRelativeLocaleUrl(otherLang, currentPath);
 ---
 
 <header class="sticky top-0 z-50 bg-warm-50/90 backdrop-blur border-b border-warm-100">
   <nav class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-    <a href="/" class="text-lg font-semibold tracking-tight text-warm-900 hover:text-brand-600 transition-colors">
+    <a href={homeHref} class="text-lg font-semibold tracking-tight text-warm-900 hover:text-brand-600 transition-colors">
       Lyndsey Ferguson
     </a>
     <div class="flex items-center gap-8 text-sm font-medium text-warm-900/60">
-      <a href="/" class:list={["hover:text-warm-900 transition-colors", currentPath === '/' && "text-warm-900"]}>
-        Home
+      <a href={homeHref} class:list={["hover:text-warm-900 transition-colors", currentPath === '/' && "text-warm-900"]}>
+        {t.home}
       </a>
-      <a href="/somara" class:list={["hover:text-warm-900 transition-colors", currentPath.startsWith('/somara') && "text-warm-900"]}>
-        Somara Sleep
+      <a href={somaraHref} class:list={["hover:text-warm-900 transition-colors", currentPath.startsWith('/somara') && "text-warm-900"]}>
+        {t.somara}
+      </a>
+      <a href={switchHref} class="hover:text-warm-900 transition-colors" hreflang={otherLang}>
+        {otherLang.toUpperCase()}
       </a>
     </div>
   </nav>

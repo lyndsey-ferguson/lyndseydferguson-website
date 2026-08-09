@@ -1,0 +1,201 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Nav from '../../../components/Nav.astro';
+import Footer from '../../../components/Footer.astro';
+
+const promises = [
+  { label: "Nada de suposiciones", body: "Somara Sleep no solo registra tu sueño. Busca patrones entre alcohol, cafeína, ejercicio, estrés y más." },
+  { label: "Información clara", body: "Nada de gráficos ni volcados de datos: uno o dos aspectos en los que fijarte, explicados en lenguaje sencillo." },
+  { label: "Sin suscripción", body: "Funciona con cualquier wearable que ya tengas. La actualización Pro es una compra única, sin cuotas recurrentes, nunca." },
+];
+
+const steps = [
+  { step: "01", title: "Conecta Apple Health", body: "Somara Sleep lee tus fases de sueño desde Apple Health: sueño profundo, REM, ligero y tiempo despierto." },
+  { step: "02", title: "Registra tu día", body: "Check-ins diarios rápidos sobre cafeína, alcohol, ejercicio, estrés y tiempo de pantalla. Toma menos de un minuto." },
+  { step: "03", title: "Encontramos los patrones", body: "Somara analiza tu historial en busca de correlaciones que nunca notarías por tu cuenta." },
+  { step: "04", title: "Obtienes información útil", body: "Conclusiones claras y prácticas, sin ruido. Qué probar cambiar y por qué podría ayudar." },
+];
+
+const tracksItems = [
+  "Duración del sueño profundo",
+  "Duración del sueño REM",
+  "Consistencia del sueño",
+  "Horario de cafeína",
+  "Consumo de alcohol",
+  "Intensidad del ejercicio",
+  "Tiempo de pantalla",
+  "Niveles de estrés",
+  "Horario de comidas",
+  "Variabilidad de la frecuencia cardíaca",
+];
+
+const showcaseCallouts = [
+  {
+    icon: "⭐",
+    title: "Tu perfil de mejor sueño",
+    body: "Aprende qué condiciones producen sistemáticamente tus noches más profundas y reparadoras.",
+  },
+  {
+    icon: "📊",
+    title: "Información clasificada por fiabilidad",
+    body: "Cada patrón recibe una calificación: \"Fuerte\" significa que se mantuvo constante durante semanas de tus datos reales.",
+  },
+  {
+    icon: "🌅",
+    title: "Señales automáticas",
+    body: "Luz matutina, VFC, ruido, ejercicio: analizados sin registro adicional de tu parte.",
+  },
+  {
+    icon: "💬",
+    title: "Dos frases, no un informe",
+    body: "Cada información explica qué pasó y qué significa. Sin jerga, sin volcados de datos.",
+  },
+];
+---
+
+<Layout
+  title="Somara Sleep: por qué estás cansado"
+  description="Somara Sleep conecta tus datos de sueño con tus hábitos diarios para mostrarte por qué tu sueño profundo se ve afectado, y qué hacer al respecto."
+  lang="es"
+  path="/somara"
+>
+  <Nav currentPath="/somara" lang="es" />
+
+  <main>
+
+    <!-- Hero -->
+    <section class="bg-somara pt-24 pb-24">
+      <div class="max-w-5xl mx-auto px-6">
+        <div class="max-w-3xl">
+          <img src="/somara-app-icon.png" alt="Icono de la app Somara Sleep" class="w-20 h-20 rounded-[22%] mb-8 ring-1 ring-white/20" />
+          <p class="text-white/50 text-sm font-medium tracking-widest uppercase mb-6">El sueño, entendido</p>
+          <h1 class="text-5xl sm:text-6xl font-light leading-tight tracking-tight text-white mb-8">
+            Descubre qué te está<br class="hidden sm:block" /> robando el sueño.
+          </h1>
+          <p class="text-xl text-white/60 font-light leading-relaxed mb-10 max-w-xl">
+            Somara Sleep analiza en conjunto tus datos de sueño de Apple Health y tus hábitos diarios, y te dice, en lenguaje sencillo, qué está afectando realmente tu sueño profundo y REM.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a
+              href="#"
+              class="inline-flex items-center justify-center gap-2 bg-white hover:bg-white/90 text-somara px-8 py-3.5 rounded-full text-sm font-medium transition-colors"
+            >
+              Descárgala en la App Store
+            </a>
+            <a
+              href="#how-it-works"
+              class="inline-flex items-center justify-center gap-2 border border-white/25 hover:border-white/50 text-white/70 hover:text-white px-8 py-3.5 rounded-full text-sm font-medium transition-colors"
+            >
+              Mira cómo funciona
+            </a>
+          </div>
+          <p class="text-xs text-white/30 mt-4">Sin suscripción. Funciona con cualquier wearable que se sincronice con Apple Health. Gratis para probar: las funciones Pro se desbloquean con una compra única.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Showcase: phone + callouts -->
+    <section class="bg-somara border-t border-white/10 pb-24">
+      <div class="max-w-5xl mx-auto px-6">
+        <p class="text-xs font-medium tracking-widest uppercase text-white/35 mb-12">Lo que descubrirás</p>
+        <div class="flex flex-col lg:flex-row items-center gap-16">
+          <div class="flex-shrink-0">
+            <video
+              autoplay
+              loop
+              muted
+              playsinline
+              class="w-[300px] rounded-[52px] shadow-2xl shadow-black/50"
+              poster="/somara-discoveries-poster.jpg"
+            >
+              <source src="/somara-discoveries.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="flex flex-col gap-8">
+            {showcaseCallouts.map(({ icon, title, body }) => (
+              <div class="flex gap-4">
+                <span class="text-2xl flex-shrink-0 mt-0.5">{icon}</span>
+                <div>
+                  <h3 class="text-white font-medium mb-1">{title}</h3>
+                  <p class="text-white/55 text-sm leading-relaxed">{body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The promise -->
+    <section class="max-w-5xl mx-auto px-6 py-24">
+      <div class="grid sm:grid-cols-3 gap-12">
+        {promises.map(({ label, body }) => (
+          <div>
+            <h3 class="font-medium text-warm-900 mb-3">{label}</h3>
+            <p class="text-warm-900/50 text-sm leading-relaxed">{body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how-it-works" class="bg-white border-y border-warm-100 py-24">
+      <div class="max-w-5xl mx-auto px-6">
+        <p class="text-xs font-medium tracking-widest uppercase text-warm-900/35 mb-12">Cómo funciona</p>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {steps.map(({ step, title, body }) => (
+            <div>
+              <span class="text-4xl font-light text-brand-200 block mb-4">{step}</span>
+              <h3 class="font-medium text-warm-900 mb-2">{title}</h3>
+              <p class="text-sm text-warm-900/50 leading-relaxed">{body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- What Somara Sleep tracks -->
+    <section class="max-w-5xl mx-auto px-6 py-24">
+      <div class="flex flex-col lg:flex-row gap-16 items-start">
+        <div class="lg:w-1/2">
+          <p class="text-xs font-medium tracking-widest uppercase text-warm-900/35 mb-6">Qué analiza Somara Sleep</p>
+          <h2 class="text-3xl font-light text-warm-900 mb-6 leading-snug">
+            Tu sueño es el resultado de docenas de pequeñas decisiones.
+          </h2>
+          <p class="text-warm-900/55 leading-relaxed">
+            Somara Sleep no te dice que duermas ocho horas. Te dice que <em>tu</em> sueño profundo tiende a reducirse 40 minutos cuando tomas café después de las 2pm, porque eso es lo que realmente muestran tus datos.
+          </p>
+        </div>
+        <div class="lg:w-1/2 grid grid-cols-2 gap-3">
+          {tracksItems.map((item) => (
+            <div class="flex items-center gap-2.5 text-sm text-warm-900/60">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-400 flex-shrink-0"></span>
+              {item}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="max-w-5xl mx-auto px-6 pb-24">
+      <div class="bg-brand-500 rounded-3xl p-12 sm:p-16 text-center">
+        <h2 class="text-3xl sm:text-4xl font-light text-white mb-4">
+          Un mejor sueño es posible.
+        </h2>
+        <p class="text-white/70 text-lg mb-10 max-w-xl mx-auto">
+          Descarga Somara Sleep y descubre qué está afectando el tuyo realmente.
+        </p>
+        <a
+          href="#"
+          class="inline-flex items-center gap-2 bg-white text-brand-600 hover:bg-brand-50 px-8 py-3.5 rounded-full text-sm font-medium transition-colors"
+        >
+          Descárgala en la App Store
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <Footer lang="es" />
+</Layout>
