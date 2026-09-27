@@ -29,6 +29,15 @@ const tracksItems = [
   "Heart rate variability",
 ];
 
+const socialLinks = [
+  { name: "Instagram", href: "https://instagram.com/somarasleep", icon: "/somara/social/instagram.svg" },
+  { name: "X", href: "https://x.com/somarasleep", icon: "/somara/social/x.svg" },
+  { name: "TikTok", href: "https://www.tiktok.com/@somarasleep", icon: "/somara/social/tiktok.svg" },
+  { name: "Threads", href: "https://www.threads.net/@somarasleep", icon: "/somara/social/threads.svg" },
+  { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61592598369759", icon: "/somara/social/facebook.svg" },
+  { name: "Bluesky", href: "https://bsky.app/profile/somarasleep.bsky.social", icon: "/somara/social/bluesky.svg" },
+];
+
 const showcaseCallouts = [
   {
     icon: "⭐",
@@ -174,6 +183,24 @@ const showcaseCallouts = [
             </div>
           ))}
         </div>
+      </div>
+    </section>
+
+    <!-- Follow along -->
+    <section class="max-w-5xl mx-auto px-6 pb-24">
+      <p class="text-xs font-medium tracking-widest uppercase text-warm-900/35 mb-6">Follow along</p>
+      <div class="flex items-center gap-6">
+        {socialLinks.map(({ name, href, icon }) => (
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={name}
+            class="w-7 h-7 opacity-70 hover:opacity-100 transition-opacity"
+          >
+            <img src={icon} alt={name} class="w-full h-full" />
+          </a>
+        ))}
       </div>
     </section>
 
